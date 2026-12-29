@@ -1,0 +1,83 @@
+version: "v0.4"
+
+project:
+  name: "Prime support of nonzero shifts in five-term integer Büchi sequences"
+  description: >-
+    A height-independent exclusion of shifts supported on at most five primes
+    and a bound with exponent 4/21 for every exact prime power of the shift.
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+  license: "Apache-2.0"
+  repository: "https://github.com/nakanoh/buchi5-omega6-bound"
+
+repository:
+  role: "substantive-development"
+  url: "https://github.com/nakanoh/buchi5-omega6-bound"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D09", "11D79"]
+
+sources:
+  - title: "Büchi's problem, the M = 5 statement"
+    type: "formalization"
+    id: "google-deepmind/formal-conjectures@d3dbc6f0a6e87ee69238d653b045db30ca5a6c63"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/Buchi.lean"
+    commit: "d3dbc6f0a6e87ee69238d653b045db30ca5a6c63"
+    path: "FormalConjectures/Wikipedia/Buchi.lean"
+    relationship: "background"
+    note: "Buchi.IsBuchi at length five supplies the input predicate."
+    license: "Apache-2.0"
+  - title: "Prime support of the nonzero shift of a five-term integer Büchi sequence"
+    type: "research note"
+    location: "FC-scout-batch20-l3-pilot-20261229.zip, accepted/Buchi/proof.md"
+    relationship: "adapts"
+    note: "The necessary conditions are unchanged. The proof uses an algebraic fourth difference and a smaller certified search."
+
+status:
+  scope: >-
+    For integer x and nonzero a giving five squares, b = -a is positive and
+    divisible by 100800, has at least six distinct prime divisors, and has
+    p^e < 8 c_p b^(4/21) for every exact prime power. The case of at least
+    six prime factors remains undecided by this result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Buchi5.omega6_bound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4.36.0, Mathlib, Python for independent checks, kernel reduction for finite certificates"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud Linux environment"
+      prompting_notes: "Formalize a supplied proof of necessary conditions for the five-term case."
+  spend_usd: "not tracked"
+  notes: "The Lean proof does not read the Python certificate or depend on an external Büchi theorem."
+
+fidelity:
+  divergences: >-
+    The proof uses finite differences of the squared roots to obtain the original
+    fourth-order estimate. Three rows and two signed parameters reduce the
+    finite search to a kernel-checked sieve and three modular tests.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: "Statement compared to the supplied research note. No independent human review is claimed."
+
+alignment:
+  namespace: "Buchi5"
+  statements:
+    - source: "Necessary conditions in the supplied five-term note"
+      lean: "Buchi5.omega6_bound"
+      module: "Solution"
+      status: "proved"
+      note: "No input height restriction is assumed."
+
+acknowledgements: "The Lean and Mathlib communities and the Formal Conjectures authors."
