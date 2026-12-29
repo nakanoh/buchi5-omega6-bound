@@ -101,10 +101,14 @@ python3 scripts/verify.py
 mapfile -t mods < <(sed -n 's/^public import \(Mathlib\..*\)$/\1/p' Buchi/*.lean Challenge.lean Solution.lean | sort -u)
 lake exe cache get "${mods[@]}"
 lake --wfail build
-lake env leanchecker --verbose Buchi Solution
+lake env bash scripts/replay.sh
 printf '%s\n' 'module' 'import Solution' '#print axioms Buchi5.omega6_bound' | lake env lean --stdin
+ulimit -s 262144
 lake comparator
 ```
+
+The replay script runs `leanchecker` in a fresh process for each proof module
+and stops on the first failure.
 
 The independent statement in `Challenge.lean` has one intentional Comparator
 placeholder. All proof modules are in `Buchi/` and `Solution.lean`. They do

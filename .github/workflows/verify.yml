@@ -54,12 +54,14 @@ jobs:
       - name: Build with warnings as errors
         run: lake --wfail build
 
-      - name: Replay all proof modules
-        run: lake env leanchecker --verbose Buchi Solution
+      - name: Replay each proof module with leanchecker
+        run: lake env bash scripts/replay.sh
 
       - name: Print proof axioms
         run: |
           printf '%s\n' 'module' 'import Solution' '#print axioms Buchi5.omega6_bound' | lake env lean --stdin
 
       - name: Compare statements and recheck with Bubblewrap
-        run: lake comparator
+        run: |
+          ulimit -s 262144
+          lake comparator
